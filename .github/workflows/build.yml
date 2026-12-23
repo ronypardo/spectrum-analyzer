@@ -19,10 +19,10 @@ jobs:
           P=$(find out -name validator.vcxproj | head -1)
           cmake --build "$(dirname "$P")" --config Release --target validator
           V=$(find out -name validator.exe | head -1)
-          P=$(find out -name "Spectrum Analyzer.vst3" | head -1)
+          P="out/bundle/Spectrum Analyzer.vst3"
           "$V" "$P"
       - uses: actions/upload-artifact@v4
         with:
           name: SpectrumAnalyzer-VST3-x64
-          path: out/**/Spectrum Analyzer.vst3
+          path: out/bundle
           if-no-files-found: error

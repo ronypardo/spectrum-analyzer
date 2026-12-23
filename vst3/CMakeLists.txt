@@ -37,3 +37,8 @@ set_target_properties(SpectrumAnalyzer PROPERTIES
     OUTPUT_NAME "Spectrum Analyzer"
     PREFIX ""
     SUFFIX ".vst3")
+
+# standard VST3 bundle layout: <name>.vst3/Contents/x86_64-win/<name>.vst3
+set(BUNDLE "${CMAKE_BINARY_DIR}/bundle/Spectrum Analyzer.vst3/Contents/x86_64-win")
+set_target_properties(SpectrumAnalyzer PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${BUNDLE}")
