@@ -1,5 +1,5 @@
 
-#define VER       1,1,0
+#define VER       1,2,0
 #define NAME      "Spectrum Analyzer"
 #define COMPANY   "Seven Phases"
 #define COPYRIGHT "© Max Mikhailov, 2009-2015"
@@ -16,7 +16,7 @@
 #define VERSION__(A, B, C) A.PP_CAT(B, C)
 
 #define VERSION            PP_CAT(VERSION__, (VER))
-#define VERSION_STR        "1.1"
+#define VERSION_STR        "1.2"
 #define VERSION_RC         VER, 0
 
 // ............................................................................
