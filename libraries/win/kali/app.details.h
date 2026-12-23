@@ -109,6 +109,8 @@ static bool loadWindow(const char* tag, const Window* parent, T* window)
 #pragma warning(push)
 #pragma warning(disable: 4706)
 
+namespace widget = ui::native::widget;
+
 template <typename T, bool IsNative> struct Dispatch;
 
 // ............................................................................
