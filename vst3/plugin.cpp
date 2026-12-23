@@ -238,7 +238,7 @@ bool Effect::resize(int w, int h)
     return view && view->resize(w, h);
 }
 
-const FUID cid(0x8F3A61C2, 0x4B7E4D19, 0xA5C07E2B, 0x53706841);
+const FUID cid(0x8F3A61C2, 0x4B7E4D19, 0xA5C07E2B, 0x53706842);
 
 } // namespace
 
@@ -250,7 +250,7 @@ BEGIN_FACTORY_DEF("Seven Phases", "https://github.com/seven-phases/spectrum-anal
     DEF_CLASS2(INLINE_UID_FROM_FUID(cid),
         Steinberg::PClassInfo::kManyInstances,
         kVstAudioEffectClass,
-        NAME,
+        NAME " Blue",
         0,
         "Fx|Analyzer",
         VERSION_STR,

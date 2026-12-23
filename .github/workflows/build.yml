@@ -19,7 +19,7 @@ jobs:
           P=$(find out -name validator.vcxproj | head -1)
           cmake --build "$(dirname "$P")" --config Release --target validator
           V=$(find out -name validator.exe | head -1)
-          P="out/bundle/Spectrum Analyzer.vst3"
+          P="out/bundle/Spectrum Analyzer Blue.vst3"
           "$V" "$P"
       - uses: actions/upload-artifact@v4
         with:

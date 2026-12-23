@@ -83,20 +83,20 @@ const Descriptor descriptor[] =
     {peakEnable,    0,  1, 1,  1,        "bool", "On"},
     {peakDecay,     1, 60, 1, 15,        "dB/s", "Decay"},
 
-    {avrgEnable,    0,  1, 1,  1,        "bool", "On"},
+    {avrgEnable,    0,  1, 1,  0,        "bool", "On"},
     {avrgTime,    100, 20000, 100, 3000,    "s", "Time"},
     {avrgBarType,   0,  2, 1,  1, "Bars, Curve, Curve Fill", "Show As"},
     {avrgBarSize,   1,  4, 1,  3,          "px", "Size"},
 
-    {holdEnable,    0,  1, 1,  1,        "bool", "On"},
+    {holdEnable,    0,  1, 1,  0,        "bool", "On"},
     {holdInfinite,  0,  1, 1,  0,        "bool", "Infinite"},
     {holdTime,      0, 20000, 100, 2000,    "s", "Time"},
     {holdDecay,     1, 60, 1,  3,        "dB/s", "Decay"},
     {holdBarType,   0,  2, 1,  1, "Bars, Curve, Curve Fill", "Show As"},
     {holdBarSize,   1,  4, 1,  2,          "px", "Size"},
 
-    {levelCeil,   -80, 20, 1,  3,          "dB", "Ceiling"},
-    {levelRange,  10, 120, 1, 51,          "dB", "Range"},
+    {levelCeil,   -80, 20, 1,  5,          "dB", "Ceiling"},
+    {levelRange,  10, 120, 1, 60,          "dB", "Range"},
     {levelGrid,     2, 12, 1,  5,          "dB", "Grid"},
     {freqGridType,   0, 1, 1,  0, "Decade, Octave", "Freq. Grid"},
     {bandsPerOctave, 0, 2, 1,  2,     "3, 4, 6", "Bands/Octave"},
@@ -104,14 +104,14 @@ const Descriptor descriptor[] =
     {avrgSlope,    -6, 12, 1,  0,      "dB/oct", "Slope"},
 
     #define _ 0x80000000, 0x7FFFFFFF, 0x202020,
-    {peakBarColor,    _ 0xCC2080F0, "argb", "Peak"},
+    {peakBarColor,    _ 0xFF3D8DAD, "argb", "Peak"},
     {holdBarColor,    _ 0x99FFFFFF, "argb", "Peak Hold"},
     {avrgBarColor,    _ 0xEBC0C0C0, "argb", "Average"},
-    {gridBorderColor, _ 0x5EFFFFFF, "argb", "Grid Border"},
-    {gridLineColor,   _ 0x21FFFFFF, "argb", "Grid Line"},
-    {gridLabelColor,  _ 0x8FFFFFFF, "argb", "Grid Label"},
-    {bkgTopColor,     _ 0xFF363636,  "rgb", "Background A"},
-    {bkgBottomColor,  _ 0xFF0E0E0E,  "rgb", "Background B"},
+    {gridBorderColor, _ 0x00000000, "argb", "Grid Border"},
+    {gridLineColor,   _ 0x16FFFFFF, "argb", "Grid Line"},
+    {gridLabelColor,  _ 0x8FAFC6DC, "argb", "Grid Label"},
+    {bkgTopColor,     _ 0xFF18222E,  "rgb", "Background A"},
+    {bkgBottomColor,  _ 0xFF131B25,  "rgb", "Background B"},
     #undef _
 };
 
@@ -330,7 +330,7 @@ using kali::Size;
 using kali::Rect;
 using namespace settings;
 
-#define KEY "SOFTWARE\\"COMPANY"\\"NAME
+#define KEY "SOFTWARE\\"COMPANY"\\"NAME" Blue"
 const char* const prefsKey   = KEY;
 const char* const colorsKey  = KEY"\\Colours";
 #undef KEY
@@ -340,7 +340,7 @@ const int  presetVersion = 2;
 const int  pollTime =   48;         // ms
 const int  infEdge  = -200;         // dB
 const int  barPad   =    2;         // px
-const Rect gridPad(24, 16, 24, 16); // px
+const Rect gridPad(30, 30, 16, 18); // px
 
 const Size displaySize(653, 261);   // px
 

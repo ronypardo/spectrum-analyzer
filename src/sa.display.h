@@ -227,12 +227,6 @@ struct Display : DrawData,
             int xx = 1 + x + int(w * fRatio2
                 * log(g.freq[i][0] * fRatio1) + .5);
 
-            gl::color(settings(gridLineColor));
-            glBegin(GL_LINES);
-                glVertex2i(xx, 1);
-                glVertex2i(xx, r.h);
-            glEnd();
-
             if (g.freq[i][1] > 0)
             {
                 gl::color(settings(gridLabelColor));
@@ -266,11 +260,16 @@ struct Display : DrawData,
             gl::color(settings(gridLabelColor));
             gl::drawText(string("%- i", level),
                     font, 0, y + 2, -5);
-            gl::drawText(string("%- i", level),
-                    font, r.w + 4, y + 2);
 
             level -= grid;
         }
+
+        // header and axis units
+        gl::color(settings(gridLabelColor));
+        gl::drawText(string("Top: %+i dB    Range: %i dB", top, range),
+                font, 4, -14);
+        gl::drawText("dB", font, -18, -14);
+        gl::drawText("Hz", font, r.w - 2, r.h + 11);
 
         // end
         glPopMatrix();
