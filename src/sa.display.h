@@ -235,11 +235,13 @@ struct Display : DrawData,
             }
         }
 
-        // vertical lines at selected frequencies only
-        const double marks[] = {25, 100, 500, 2000, 10000};
-        gl::color(settings(gridLineColor));
+        // softer vertical lines: half the opacity of the horizontal ones
+        const double marks[] = {25, 50, 100, 200, 500,
+            1000, 2000, 5000, 10000, 20000};
+        const unsigned line = settings(gridLineColor);
+        gl::color(int((line & 0xFFFFFF) | ((line >> 25) << 24)));
         glBegin(GL_LINES);
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 10; i++)
         {
             int xx = 1 + x + int(w * fRatio2
                 * log(marks[i] * fRatio1) + .5);
