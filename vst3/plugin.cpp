@@ -1,4 +1,10 @@
 // VST3 entry point for Seven Phases Spectrum Analyzer (Windows x64).
+// The original code uses the ANSI Win32 API, so windows.h has to be
+// included before the SDK and without UNICODE.
+#undef UNICODE
+#undef _UNICODE
+#define NOMINMAX
+#include "includes.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -9,7 +15,6 @@
 #include "pluginterfaces/base/ibstream.h"
 #include "pluginterfaces/base/keycodes.h"
 
-#include "includes.h"
 #include "main.h"
 #include "kali/app.dll.h"
 
