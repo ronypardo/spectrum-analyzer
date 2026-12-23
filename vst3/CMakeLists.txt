@@ -26,7 +26,7 @@ target_include_directories(SpectrumAnalyzer PRIVATE
     "${VST3_SDK_DIR}")
 
 target_compile_features(SpectrumAnalyzer PRIVATE cxx_std_17)
-target_compile_definitions(SpectrumAnalyzer PRIVATE _CRT_SECURE_NO_WARNINGS DBG=0)
+target_compile_definitions(SpectrumAnalyzer PRIVATE _CRT_SECURE_NO_WARNINGS DBG=0 _WINDLL)
 target_compile_options(SpectrumAnalyzer PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/permissive /W3>)
 target_link_libraries(SpectrumAnalyzer PRIVATE
     sdk opengl32 glu32 gdi32 user32 advapi32 comctl32 comdlg32 shell32 ole32 msimg32 shlwapi uxtheme)
