@@ -145,7 +145,7 @@ private:
             name   = Window(parent).title();
             trace.full("%s: %p %s\n", FUNCTION_, parent, name());
         }
-        while (!strstr(name, NAME)
+        while (!strstr(name(), NAME)
             && (::GetWindowLong(parent, GWL_STYLE) & WS_CHILD));
 
         Window p(parent);

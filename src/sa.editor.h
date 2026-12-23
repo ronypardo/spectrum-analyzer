@@ -183,7 +183,7 @@ struct Editor : LayerBase
 
     static void makeCombo(This* that, Ctor& ctor, int i)
     {
-        Combo master(ctor(i));
+        Combo master = ctor(i);
         for (int v = 0; v <= that->settings.range(i); v++)
             master->add(that->settings.text(i, v));
         that->widget[i].ctor(&*master,
@@ -192,7 +192,7 @@ struct Editor : LayerBase
 
     static void makeToggle(This* that, Ctor& ctor, int i)
     {
-        Toggle master(ctor(i));
+        Toggle master = ctor(i);
         that->widget[i].ctor(&*master,
             &that->nullWidget, &*master);
     }
@@ -305,7 +305,7 @@ struct Editor : LayerBase
         {
             color[i] = ctor(i + colorTag);
             color[i]->callback.to(this, &This::colorChanged, i);
-            AnyWidget edit(ctor(i));
+            AnyWidget edit = ctor(i);
             edit->enable(*settings.unit(i + ColorsIndex) == 'a');
             opacity[i].ctor(ctor(i + stepperTag), edit, ctor(i + labelTag));
             opacity[i].range(100);
