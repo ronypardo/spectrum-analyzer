@@ -309,6 +309,24 @@ struct Display : DrawData,
             font, x + 3, 11, -5);
     }
 
+    void drawPeakValue() const
+    {
+        using namespace config;
+
+        const float peak = shared.analyzer->samplePeak.load();
+        const double db  = peak > 0 ? sp::g2dB(peak) : 0;
+        const int x = gridRect.right() - 90;
+        const int y = gridRect.y - 14;
+
+        gl::color(settings(gridLabelColor));
+        gl::drawText("PICO", font, x, y);
+        gl::color(int(db > 0 ? 0xFFFF5050 : 0xFFF2C230));
+        if (peak > 0)
+            gl::drawText(string("%+.1f dB", db), font, x + 36, y);
+        else
+            gl::drawText("-- dB", font, x + 36, y);
+    }
+
     static string freqString(double value)
     {
         if (value < 1000)
@@ -327,6 +345,7 @@ struct Display : DrawData,
             drawBackground();
             gl::error(" back:");
             drawForeground();
+            drawPeakValue();
             gl::error(" fore:");
             context->end();
         }
@@ -422,6 +441,7 @@ struct Display : DrawData,
 
     bool mouseDoubleClick()
     {
+        shared.analyzer->samplePeak = 0.f;
         reset();
         return true;
     }

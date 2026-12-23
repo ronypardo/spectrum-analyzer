@@ -2,6 +2,7 @@
 #ifndef ANALYZER_INCLUDED
 #define ANALYZER_INCLUDED
 
+#include <atomic>
 #include "kali/dbgutils.h"
 #include "kali/atomic.h"
 #include "sp/sp.h"
@@ -184,6 +185,25 @@ struct Analyzer
     }
 
     // ........................................................................
+
+    // highest absolute sample since the last reset (both channels)
+    template <typename T>
+    void trackPeak(const T* const* in, int samples)
+    {
+        float m = 0;
+        for (int c = 0; c < 2; c++)
+            for (int i = 0; i < samples; i++)
+            {
+                const float v = fabsf(float(in[c][i]));
+                if (v > m)
+                    m = v;
+            }
+
+        float old = samplePeak.load();
+        while (m > old && !samplePeak.compare_exchange_weak(old, m)) {}
+    }
+
+    std::atomic<float> samplePeak {0.f};
 
     void update(double fs, int bpo)
     {
