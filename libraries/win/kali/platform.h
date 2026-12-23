@@ -17,7 +17,6 @@
 #define align_(x)  __declspec(align(x))
 
 #define format__
-#define vsnprintf   _vsnprintf
 
 // ............................................................................
 
