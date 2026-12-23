@@ -16,7 +16,8 @@ jobs:
       - name: Validate with Steinberg validator
         shell: bash
         run: |
-          cmake --build out --config Release --target validator
+          P=$(find out -name validator.vcxproj | head -1)
+          cmake --build "$(dirname "$P")" --config Release --target validator
           V=$(find out -name validator.exe | head -1)
           P=$(find out -name "Spectrum Analyzer.vst3" | head -1)
           "$V" "$P"
