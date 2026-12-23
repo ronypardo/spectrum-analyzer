@@ -110,8 +110,8 @@ const Descriptor descriptor[] =
     {gridBorderColor, _ 0x5EFFFFFF, "argb", "Grid Border"},
     {gridLineColor,   _ 0x21FFFFFF, "argb", "Grid Line"},
     {gridLabelColor,  _ 0x8FFFFFFF, "argb", "Grid Label"},
-    {bkgTopColor,     _ 0xFF505050,  "rgb", "Background A"},
-    {bkgBottomColor,  _ 0xFF101010,  "rgb", "Background B"},
+    {bkgTopColor,     _ 0xFF363636,  "rgb", "Background A"},
+    {bkgBottomColor,  _ 0xFF0E0E0E,  "rgb", "Background B"},
     #undef _
 };
 
