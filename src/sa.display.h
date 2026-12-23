@@ -235,6 +235,19 @@ struct Display : DrawData,
             }
         }
 
+        // vertical lines at selected frequencies only
+        const double marks[] = {25, 100, 500, 2000, 10000};
+        gl::color(settings(gridLineColor));
+        glBegin(GL_LINES);
+        for (int i = 0; i < 5; i++)
+        {
+            int xx = 1 + x + int(w * fRatio2
+                * log(marks[i] * fRatio1) + .5);
+            glVertex2i(xx, 1);
+            glVertex2i(xx, r.h);
+        }
+        glEnd();
+
         // horizontal grid lines & labels
         const double scale = gridLevelScale;
         const int    top   = settings(levelCeil);
@@ -269,7 +282,6 @@ struct Display : DrawData,
         gl::drawText(string("Top: %+i dB    Range: %i dB", top, range),
                 font, 4, -14);
         gl::drawText("dB", font, -18, -14);
-        gl::drawText("Hz", font, r.w - 2, r.h + 11);
 
         // end
         glPopMatrix();
