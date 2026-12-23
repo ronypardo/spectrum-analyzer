@@ -10,9 +10,16 @@ jobs:
           git clone --depth 1 --branch v3.8.1_build_84 https://github.com/steinbergmedia/vst3sdk
           git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk
       - name: Configure
-        run: cmake -S vst3 -B out -A x64
+        run: cmake -S vst3 -B out -A x64 -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=ON
       - name: Build
         run: cmake --build out --config Release --target SpectrumAnalyzer
+      - name: Validate with Steinberg validator
+        shell: bash
+        run: |
+          cmake --build out --config Release --target validator
+          V=$(find out -name validator.exe | head -1)
+          P=$(find out -name "Spectrum Analyzer.vst3" | head -1)
+          "$V" "$P"
       - uses: actions/upload-artifact@v4
         with:
           name: SpectrumAnalyzer-VST3-x64
