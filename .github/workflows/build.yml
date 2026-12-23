@@ -1,0 +1,20 @@
+name: Build VST3
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get VST3 SDK
+        run: |
+          git clone --depth 1 --branch v3.8.1_build_84 https://github.com/steinbergmedia/vst3sdk
+          git -C vst3sdk submodule update --init --depth 1 base cmake pluginterfaces public.sdk
+      - name: Configure
+        run: cmake -S vst3 -B out -A x64
+      - name: Build
+        run: cmake --build out --config Release --target SpectrumAnalyzer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpectrumAnalyzer-VST3-x64
+          path: out/**/Spectrum Analyzer.vst3
+          if-no-files-found: error

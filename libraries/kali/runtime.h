@@ -4,6 +4,7 @@
 
 #include "kali/platform.h"
 #include "kali/dbgutils.h"
+#include <string.h>
 
 // ............................................................................
 
@@ -105,34 +106,40 @@ struct EnumNames
 {
     const char* operator [] (int i) const {return names(i);}
 
-    EnumNames() {ctor();}
+    EnumNames()
+    {
+        if (!names(0))
+            fill(Index<0>());
+    }
 
 private:
 
-    enum {Size = N};
+    template <int I> struct Index {};
 
     static const char*& names(int i)
     {
-        static const char* aux[Size] = {0};
+        static const char* aux[int(N)] = {0};
         return aux[i];
     }
 
-    static void ctor()
+    // extracts the enumerator name from the function signature
+    template <E V> static const char* nameOf()
     {
-        if (!names(0))
-            _<E(0)>(sizeof(FUNCSIG_) + sizeof("_")
-                - sizeof("ctor(void)"));
+        static char aux[sizeof(FUNCSIG_)];
+        memcpy(aux, FUNCSIG_, sizeof(aux));
+        char* p = strstr(aux, "nameOf<") + 7;
+        *strstr(p, ">(") = 0;
+        char* q = strrchr(p, ':');
+        return q ? q + 1 : p;
     }
 
-    template <E I> inline_ static void _(int offset)
+    template <int I> static void fill(Index<I>)
     {
-        static char aux[] = FUNCSIG_;
-        names(I) = aux + offset;
-        _<E(I + 1)>(offset);
-        aux[sizeof(aux) - sizeof(">(int)")] = 0;
+        names(I) = nameOf<E(I)>();
+        fill(Index<I + 1>());
     }
 
-    template <> static void _ <Size> (int) {}
+    static void fill(Index<int(N)>) {}
 };
 
 #endif
