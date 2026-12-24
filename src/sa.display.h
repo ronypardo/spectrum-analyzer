@@ -320,18 +320,27 @@ struct Display : DrawData,
         const float peak = shared.analyzer->samplePeak.load();
         const double full = peak > 0 ? sp::g2dB(peak) : infEdge;
 
-        gl::color(settings(gridLabelColor));
-        drawPeakRow("PEAK:", shared.analyzer->barPeak, right, y - 17);
-        drawPeakRow("Full:", full, right, y - 5);
+        const int text = settings(gridLabelColor);
+
+        // PEAK: normal size, yellow value
+        gl::color(text);
+        gl::drawText("PEAK:", font, right - 83, y - 17);
+        gl::color(int(0xFFF2C230));
+        drawPeakValueAt(font, -5, shared.analyzer->barPeak, right, y - 17);
+
+        // Full: half size, value in the text color
+        gl::color(text);
+        gl::drawText("Full:", smallFont, right - 83, y - 6);
+        drawPeakValueAt(smallFont, -3, full, right, y - 6);
     }
 
-    void drawPeakRow(const char* label, double db, int right, int y) const
+    void drawPeakValueAt(const gl::Font* f, int charWidth,
+        double db, int right, int y) const
     {
-        gl::drawText(label, font, right - 83, y);
         if (db > config::infEdge + 1)
-            gl::drawText(string("%+.1f dB", db), font, right + 3, y, -5);
+            gl::drawText(string("%+.1f dB", db), f, right + 3, y, charWidth);
         else
-            gl::drawText("-- dB", font, right + 3, y, -5);
+            gl::drawText("-- dB", f, right + 3, y, charWidth);
     }
 
     static string freqString(double value)
@@ -540,6 +549,7 @@ struct Display : DrawData,
 
         context = new gl::Context(handle);
         font    = new gl::Font("Tahoma", false, -9);
+        smallFont = new gl::Font("Tahoma", false, -5);
         timer.callback.to(this, &Display::poll);
         timer.start(this, config::pollTime);
 
@@ -551,6 +561,7 @@ struct Display : DrawData,
         tf
         // ! must select context before Font::dtor
         context->begin();
+        delete smallFont;
         delete font;
         delete context;
         if (shared.editor)
@@ -569,6 +580,7 @@ struct Display : DrawData,
         resizer(plugin),
         context(0),
         font(0),
+        smallFont(0),
         barWidth(1),
         freeze(0)
     {
@@ -591,6 +603,7 @@ private:
     DrawData        frozen;
     gl::Context*    context;
     gl::Font*       font;
+    gl::Font*       smallFont;
     Rect            gridRect;
     double          gridLevelScale;
     int             barWidth;
