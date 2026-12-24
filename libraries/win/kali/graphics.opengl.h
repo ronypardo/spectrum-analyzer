@@ -200,6 +200,8 @@ private:
         if (!::wglUseFontBitmaps(dc, offset, count, handle))
             trace("%s: wglUseFontBitmaps failed [%i]\n",
                 FUNCTION_, ::GetLastError());
+        if (!::GetCharWidth32A(dc, offset, offset + count - 1, advance))
+            memset(advance, 0, sizeof(advance));
         ::SelectObject(dc, old);
     }
 
@@ -231,6 +233,23 @@ private:
     int handle;
     int offset;
     int count;
+    INT advance[256];
+
+public:
+    // exact text width in pixels
+    int width(const char* text) const
+    {
+        int w = 0;
+        for (; *text; ++text)
+        {
+            const int i = (unsigned char) *text - offset;
+            if (i >= 0 && i < count)
+                w += advance[i];
+        }
+        return w;
+    }
+
+private:
 
     Font(const Font&);
     Font& operator = (const Font&);

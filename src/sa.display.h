@@ -322,25 +322,28 @@ struct Display : DrawData,
 
         const int text = settings(gridLabelColor);
 
-        // PEAK: normal size, yellow value
-        gl::color(text);
-        gl::drawText("PEAK:", font, right - 83, y - 17);
-        gl::color(int(0xFFF2C230));
-        drawPeakValueAt(font, -5, shared.analyzer->barPeak, right, y - 17);
+        // both rows use the same font and share the edges of the box below
+        const int left  = right - 84;
+        const int edge  = right - 2;
 
-        // Full: slightly smaller than PEAK, value in the text color
         gl::color(text);
-        gl::drawText("Full:", smallFont, right - 83, y - 6);
-        drawPeakValueAt(smallFont, -4, full, right, y - 6);
+        gl::drawText("PEAK:", font, left, y - 17);
+        gl::drawText("Full:", font, left, y - 5);
+        drawPeakValueAt(full, edge, y - 5);
+        gl::color(int(0xFFF2C230));
+        drawPeakValueAt(shared.analyzer->barPeak, edge, y - 17);
     }
 
-    void drawPeakValueAt(const gl::Font* f, int charWidth,
-        double db, int right, int y) const
+    // right aligned, using the exact text width
+    void drawPeakValueAt(double db, int edge, int y) const
     {
         if (db > config::infEdge + 1)
-            gl::drawText(string("%+.1f dB", db), f, right + 3, y, charWidth);
+        {
+            const string value = string("%+.1f dB", db);
+            gl::drawText(value, font, edge - font->width(value), y);
+        }
         else
-            gl::drawText("-- dB", f, right + 3, y, charWidth);
+            gl::drawText("-- dB", font, edge - font->width("-- dB"), y);
     }
 
     static string freqString(double value)
@@ -549,7 +552,6 @@ struct Display : DrawData,
 
         context = new gl::Context(handle);
         font    = new gl::Font("Tahoma", false, -9);
-        smallFont = new gl::Font("Tahoma", false, -8);
         timer.callback.to(this, &Display::poll);
         timer.start(this, config::pollTime);
 
@@ -561,7 +563,6 @@ struct Display : DrawData,
         tf
         // ! must select context before Font::dtor
         context->begin();
-        delete smallFont;
         delete font;
         delete context;
         if (shared.editor)
@@ -580,7 +581,6 @@ struct Display : DrawData,
         resizer(plugin),
         context(0),
         font(0),
-        smallFont(0),
         barWidth(1),
         freeze(0)
     {
@@ -603,7 +603,6 @@ private:
     DrawData        frozen;
     gl::Context*    context;
     gl::Font*       font;
-    gl::Font*       smallFont;
     Rect            gridRect;
     double          gridLevelScale;
     int             barWidth;
