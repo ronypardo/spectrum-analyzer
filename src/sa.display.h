@@ -267,8 +267,8 @@ struct Display : DrawData,
         // header and axis units
         gl::color(settings(gridLabelColor));
         gl::drawText(string("Top: %+i dB    Range: %i dB", top, range),
-                font, 4, -14);
-        gl::drawText("dB", font, -18, -14);
+                font, 4, -17);
+        gl::drawText("dB", font, -18, -17);
 
         // end
         glPopMatrix();
@@ -328,10 +328,10 @@ struct Display : DrawData,
         gl::color(int(0xFFF2C230));
         drawPeakValueAt(font, -5, shared.analyzer->barPeak, right, y - 17);
 
-        // Full: half size, value in the text color
+        // Full: slightly smaller than PEAK, value in the text color
         gl::color(text);
         gl::drawText("Full:", smallFont, right - 83, y - 6);
-        drawPeakValueAt(smallFont, -3, full, right, y - 6);
+        drawPeakValueAt(smallFont, -4, full, right, y - 6);
     }
 
     void drawPeakValueAt(const gl::Font* f, int charWidth,
@@ -549,7 +549,7 @@ struct Display : DrawData,
 
         context = new gl::Context(handle);
         font    = new gl::Font("Tahoma", false, -9);
-        smallFont = new gl::Font("Tahoma", false, -5);
+        smallFont = new gl::Font("Tahoma", false, -8);
         timer.callback.to(this, &Display::poll);
         timer.start(this, config::pollTime);
 
