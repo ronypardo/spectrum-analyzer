@@ -313,17 +313,25 @@ struct Display : DrawData,
     {
         using namespace config;
 
-        const double db = shared.analyzer->barPeak;
-        const int x = gridRect.right() - 90;
-        const int y = gridRect.y - 14;
+        // two rows aligned with the frequency box below them
+        const int right = gridRect.right();
+        const int y     = gridRect.y;
+
+        const float peak = shared.analyzer->samplePeak.load();
+        const double full = peak > 0 ? sp::g2dB(peak) : infEdge;
 
         gl::color(settings(gridLabelColor));
-        gl::drawText("PICO", font, x, y);
-        gl::color(int(db > 0 ? 0xFFFF5050 : 0xFFF2C230));
-        if (db > infEdge + 1)
-            gl::drawText(string("%+.1f dB", db), font, x + 36, y);
+        drawPeakRow("PEAK:", shared.analyzer->barPeak, right, y - 17);
+        drawPeakRow("Full:", full, right, y - 5);
+    }
+
+    void drawPeakRow(const char* label, double db, int right, int y) const
+    {
+        gl::drawText(label, font, right - 83, y);
+        if (db > config::infEdge + 1)
+            gl::drawText(string("%+.1f dB", db), font, right + 3, y, -5);
         else
-            gl::drawText("-- dB", font, x + 36, y);
+            gl::drawText("-- dB", font, right + 3, y, -5);
     }
 
     static string freqString(double value)
@@ -444,6 +452,7 @@ struct Display : DrawData,
     bool mouseDoubleClick()
     {
         shared.analyzer->barPeak = -200;
+        shared.analyzer->samplePeak = 0.f;
         reset();
         return true;
     }
