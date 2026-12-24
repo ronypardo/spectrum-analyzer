@@ -61,7 +61,6 @@ struct Plugin :
     template <typename T> inline_
     void process(const T* const* in, T* const* out, int n)
     {
-        analyzer.trackPeak(in, n);
         bypass(in, out, n);
         int ch = shared.settings
             (sa::settings::inputChannel);

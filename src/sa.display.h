@@ -169,8 +169,6 @@ struct Display : DrawData,
                 (pp, n + 2, data->avrg, avrgType == CurveFill)
             : drawBars<1, avrgBarColor>(p, settings(avrgBarSize), data->avrg);
 
-        drawPointerInfo();
-
         // end
 
         glDisable(GL_LINE_SMOOTH);
@@ -281,13 +279,16 @@ struct Display : DrawData,
 
         using namespace config;
 
-        const Rect& r = gridRect; 
-        const int   x = r.right(); 
+        // drawn in window coordinates, in the row right below PEAK,
+        // with the same left and right edges as the PEAK row
+        const Rect& r = gridRect;
         const int bar = barPad + barWidth / 2;
+        const int left = r.right() - 83;
+        const int edge = r.right() - 2;
 
         gl::color(settings(gridLabelColor));
         glBegin(GL_QUADS);
-        gl::rectVertices(x - 85, -1, x - barPad, 18 - barPad);
+        gl::rectVertices(left, r.y - 13, edge, r.y);
         glEnd();
 
         int ca = 0xFF000000 | settings(bkgTopColor);
@@ -304,40 +305,26 @@ struct Display : DrawData,
             - (mousePos.y - r.y - 1) / gridLevelScale;
         if (level > 0)
             level += 1 / gridLevelScale;
-        gl::drawText(string("%iHz, %.01fdB",
-            int(freq + .51), .5 * int(2. * level)),
-            font, x + 3, 11, -5);
+        const string info = string("%iHz, %.01fdB",
+            int(freq + .51), .5 * int(2. * level));
+        gl::drawText(info, font,
+            left + (edge - left - font->width(info)) / 2, r.y - 3);
     }
 
     void drawPeakValue() const
     {
         using namespace config;
 
-        // two rows aligned with the frequency box below them
-        const int right = gridRect.right();
-        const int y     = gridRect.y;
+        const int left = gridRect.right() - 84;
+        const int edge = gridRect.right() - 2;
+        const int y    = gridRect.y - 17;
+        const double db = shared.analyzer->barPeak;
 
-        const float peak = shared.analyzer->samplePeak.load();
-        const double full = peak > 0 ? sp::g2dB(peak) : infEdge;
+        gl::color(settings(gridLabelColor));
+        gl::drawText("PEAK:", font, left, y);
 
-        const int text = settings(gridLabelColor);
-
-        // both rows use the same font and share the edges of the box below
-        const int left  = right - 84;
-        const int edge  = right - 2;
-
-        gl::color(text);
-        gl::drawText("PEAK:", font, left, y - 17);
-        gl::drawText("Full:", font, left, y - 5);
-        drawPeakValueAt(full, edge, y - 5);
         gl::color(int(0xFFF2C230));
-        drawPeakValueAt(shared.analyzer->barPeak, edge, y - 17);
-    }
-
-    // right aligned, using the exact text width
-    void drawPeakValueAt(double db, int edge, int y) const
-    {
-        if (db > config::infEdge + 1)
+        if (db > infEdge + 1)
         {
             const string value = string("%+.1f dB", db);
             gl::drawText(value, font, edge - font->width(value), y);
@@ -365,6 +352,7 @@ struct Display : DrawData,
             gl::error(" back:");
             drawForeground();
             drawPeakValue();
+            drawPointerInfo();
             gl::error(" fore:");
             context->end();
         }
@@ -464,7 +452,6 @@ struct Display : DrawData,
     bool mouseDoubleClick()
     {
         shared.analyzer->barPeak = -200;
-        shared.analyzer->samplePeak = 0.f;
         reset();
         return true;
     }
