@@ -313,15 +313,14 @@ struct Display : DrawData,
     {
         using namespace config;
 
-        const float peak = shared.analyzer->samplePeak.load();
-        const double db  = peak > 0 ? sp::g2dB(peak) : 0;
+        const double db = shared.analyzer->barPeak;
         const int x = gridRect.right() - 90;
         const int y = gridRect.y - 14;
 
         gl::color(settings(gridLabelColor));
         gl::drawText("PICO", font, x, y);
         gl::color(int(db > 0 ? 0xFFFF5050 : 0xFFF2C230));
-        if (peak > 0)
+        if (db > infEdge + 1)
             gl::drawText(string("%+.1f dB", db), font, x + 36, y);
         else
             gl::drawText("-- dB", font, x + 36, y);
@@ -380,7 +379,10 @@ struct Display : DrawData,
 
         for (int i = 0; i < nBands; i++)
         {
-            peak[i].tick(.5 * sp::g2dB(p.p[i] + inf), mo);
+            const double level = .5 * sp::g2dB(p.p[i] + inf);
+            if (level > shared.analyzer->barPeak)
+                shared.analyzer->barPeak = level;
+            peak[i].tick(level, mo);
             double a = p.a[i] * scale;
             a = sp::g2dB(avrf[i].tick(a, inf, size));
             avrg[i] = .5 * (outset + a + slope * i);
@@ -441,7 +443,7 @@ struct Display : DrawData,
 
     bool mouseDoubleClick()
     {
-        shared.analyzer->samplePeak = 0.f;
+        shared.analyzer->barPeak = -200;
         reset();
         return true;
     }
